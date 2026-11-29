@@ -279,7 +279,7 @@
 
         <section class="hero" aria-labelledby="privacy-title">
             <h1 id="privacy-title">Privacy Policy</h1>
-            <p class="updated">Last Updated: October 8, 2026</p>
+            <p class="updated">Last Updated: November 29, 2026</p>
             <p class="lede">
                 This Privacy Policy describes how information is handled in BrownBearAI for iPhone and iPad.
                 BrownBearAI analyzes your photos on your device. It is clear about the few cases where
@@ -304,9 +304,10 @@
                     <li><strong>Movies and compressed videos</strong>. Movies you make from an album, and smaller copies of large videos you choose to compress, are made on your device. Nothing is uploaded to make them.</li>
                     <li><strong>Your songs</strong>. If you choose a song of your own for a movie, BrownBearAI reads the list of songs on your device and the song file you pick, only to add it to that movie. The list is not stored or sent anywhere.</li>
                     <li><strong>Review progress and settings</strong>, such as which suggestions you have reviewed and your preferences.</li>
-                    <li><strong>Credentials</strong>. Dropbox sign-in tokens are stored in the iOS Keychain.</li>
+                    <li><strong>Notes</strong>. Notes you write and receive (a photo, your handwriting and any words you type), the names you give the people you share notes with, and anyone you have blocked. The Memory Frame widget shows the newest note on your Home Screen.</li>
+                    <li><strong>Credentials</strong>. Dropbox sign-in tokens are stored in the iOS Keychain. The keys that lock and unlock your notes are stored in your iCloud Keychain (see Notes below).</li>
                 </ul>
-                <p>Like other app data, this information is included in your own device backups (iCloud Backup or a computer backup) if you use them. Those backups are handled by Apple under your Apple Account. The developer never receives them.</p>
+                <p>Like other app data, this information is included in your own device backups (iCloud Backup or a computer backup) if you use them, except notes, which are left out of backups. Those backups are handled by Apple under your Apple Account. The developer never receives them.</p>
             </section>
 
             <section class="section" id="no-backend">
@@ -326,6 +327,8 @@
                     <li><strong>Photos (full access)</strong> is requested when you tap Allow Access, never when the app opens. It is used to show, analyze, organize and back up your library. You can instead pick a single photo to edit without granting library access.</li>
                     <li><strong>Add to Photos</strong> is used to save edited photos, movies you make and compressed videos to your library.</li>
                     <li><strong>Media &amp; Apple Music</strong> is requested only when you open Your Songs while making a movie, never when the app opens. It is used to list songs on your device so you can add one to a movie. The music that comes with the app needs no permission.</li>
+                    <li><strong>Notifications</strong> are requested only from Notes. They tell you a new note is waiting, without saying who it is from or what it says.</li>
+                    <li><strong>Contacts</strong>: BrownBearAI never asks for access to your contacts. When you invite someone from Contacts, Apple's contact picker gives the app only the one person, phone number or email address you choose.</li>
                     <li>Photos are only ever deleted through Apple's own confirmation dialog, which you must approve. After you compress a video, its original is kept until you choose to delete it.</li>
                 </ul>
             </section>
@@ -336,6 +339,8 @@
                 <ul>
                     <li><strong>Dropbox</strong>. If you connect Dropbox, you sign in with Dropbox directly. BrownBearAI then talks straight from your device to your Dropbox account to show your Dropbox name, email and storage use, list and show the photos stored there, upload the photos and videos you choose to back up, and delete files you choose to remove. Nothing is uploaded unless you start a backup. Files in Dropbox are handled under Dropbox's terms and privacy policy.</li>
                     <li><strong>iCloud Photos</strong>. If your photos are stored in iCloud and you turn on "Include iCloud Photos" (off by default), Apple's Photos framework downloads previews from iCloud so they can be analyzed on your device. That transfer is between your device and Apple.</li>
+                    <li><strong>Notes</strong>. A note goes only to the one person you invite, through Apple's iCloud. Before it leaves your device, its photo, handwriting and words are end-to-end encrypted, so only you and that person can read them: not Apple, and not the developer. The note is kept in your own iCloud storage and shared with that person alone. Each person's encryption keys are kept in their iCloud Keychain so their other devices can open notes; the matching public key, which can't unlock anything, is shared with the person you invite. Apple can still see that two iCloud accounts share notes, when a note is sent or taken back, and roughly how large it is. When you invite someone from Contacts, the phone number or email address you picked is sent to Apple to find that person's iCloud account, and Messages or Mail opens addressed to them; you choose whether to send. The developer never receives notes, keys, names or addresses.</li>
+                    <li><strong>Reporting a note</strong>. If you report a note, your email app opens a message to the developer. Because notes are end-to-end encrypted, the developer can't see the note itself, only what you choose to write or attach.</li>
                     <li><strong>Sharing</strong>. When you share photos, they go only to the app or person you pick in the iOS share sheet. Location information is removed from shared photos and videos by default. You can change this in Settings.</li>
                     <li><strong>Crash reports</strong>. If you have chosen in iOS Settings to share analytics with app developers, Apple may provide anonymous crash reports to the developer. BrownBearAI adds nothing to them.</li>
                     <li><strong>Support contact</strong>. If you email the developer, your email provider sends your address and anything you include in the message.</li>
@@ -352,6 +357,7 @@
                     <li>To edit photos.</li>
                     <li>To make movies from your albums, with music you choose, and to make smaller copies of large videos.</li>
                     <li>To back up the photos you choose to your own Dropbox and to free space on your device afterwards.</li>
+                    <li>To send notes to, and receive notes from, the people you invite.</li>
                 </ul>
             </section>
 
@@ -360,6 +366,7 @@
                 <ul>
                     <li>App data is stored in the app's private storage on your device and protected by iOS.</li>
                     <li>Dropbox tokens are stored in the iOS Keychain.</li>
+                    <li>Notes are end-to-end encrypted while they travel and while they are stored in iCloud. Notes on your device are protected by iOS and left out of backups. If the person you share notes with gets a new key, for example on a new phone set up without iCloud Keychain, BrownBearAI tells you and sends nothing new to them until you agree.</li>
                     <li>BrownBearAI removes a photo from your device after a Dropbox backup only if you turn on "Delete from Photos after upload" (off by default), and only after checking that the uploaded copy matches the original.</li>
                     <li>Information stays on your device until you delete it or remove the app.</li>
                 </ul>
@@ -368,7 +375,7 @@
             <section class="section" id="sharing">
                 <h2>Sharing and Selling</h2>
                 <p>BrownBearAI does not sell your personal information. It does not share it for advertising, cross-app tracking or marketing profiling.</p>
-                <p>The only third parties that may receive information are services you choose to use through the app: Dropbox, Apple (iCloud Photos and crash reporting), and the apps you share photos to.</p>
+                <p>The only third parties that may receive information are services you choose to use through the app: Dropbox, Apple (iCloud Photos, iCloud for notes, and crash reporting), the people you send notes to, and the apps you share photos to.</p>
             </section>
 
             <section class="section" id="controls">
@@ -378,6 +385,7 @@
                     <li><strong>Songs access</strong>. Change or remove it at any time in iOS Settings &gt; Privacy &amp; Security &gt; Media &amp; Apple Music.</li>
                     <li><strong>Search and People</strong>. Settings &gt; Rebuild Search Index deletes the index and face data and builds them again. Removing the app deletes them completely.</li>
                     <li><strong>Dropbox</strong>. Disconnect in Dropbox settings to remove the sign-in tokens from your device. Files already in your Dropbox stay there until you delete them.</li>
+                    <li><strong>Notes</strong>. Take Back deletes a note you sent. Remove stops sharing notes with someone and deletes the shared notes. Block stops someone from inviting you again, and Unblock in Notes undoes it.</li>
                     <li><strong>Location when sharing</strong>. Settings &gt; Sharing &gt; Include Location is off by default.</li>
                 </ul>
             </section>
