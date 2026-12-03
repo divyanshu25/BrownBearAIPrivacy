@@ -219,7 +219,7 @@
         .duo-face { left: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden;
             box-shadow: var(--rim), 0 0 60px rgba(234, 144, 74, 0.22), 0 40px 70px -30px rgba(0,0,0,0.8); }
         .duo-face.inner { border-right: 0; border-radius: var(--r) 0 0 var(--r); clip-path: inset(-120px 0 -120px -120px); background-image: url("assets/screens/duo-inner.jpg"); background-size: 200% 100%; background-position: left center; }
-        .duo-face.outer { transform: translateZ(calc(var(--t) * -1)) rotateY(180deg); border-radius: var(--r); background-image: url("assets/screens/duo-outer.jpg"); background-size: cover; background-position: center top; }
+        .duo-face.outer { transform: rotateY(180deg); border-radius: var(--r); background-image: url("assets/screens/duo-outer.jpg"); background-size: cover; background-position: center top; }
         /* Light falls off as each screen turns away. */
         .duo-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
         .duo-face.inner::after { background: linear-gradient(90deg, rgba(0,0,0,0.7), rgba(0,0,0,0.25)); opacity: calc((1 - var(--open)) * 1.6); }
