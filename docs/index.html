@@ -178,6 +178,9 @@
         .points .point p { font-size: 16px; line-height: 24px; }
         .points a { color: var(--cream); }
         @media (min-width: 900px) { .points { grid-template-columns: repeat(3, 1fr); } }
+        .note-split { display: grid; grid-template-columns: auto minmax(0, 420px); justify-content: center; align-items: center; gap: 64px; }
+        .note-split .points { grid-template-columns: none; margin: 0; }
+        @media (max-width: 899px) { .note-split { grid-template-columns: none; justify-items: center; gap: 32px; } .note-split .phone { --pw: min(240px, 62vw); } }
 
         /* iPhone Duo: a closed Duo opens as you scroll, like a book: the
            front half swings open to the left on the hinge in the middle;
@@ -245,6 +248,7 @@
             <nav class="nav-links" aria-label="Sections">
                 <a class="wide" href="#room">Make room</a>
                 <a class="wide" href="#movies">Movies</a>
+                <a class="wide" href="#notes">Notes</a>
                 <a class="wide" href="#duo">iPhone Duo</a>
                 <a class="wide" href="#privacy">Privacy</a>
                 <a class="wide" href="#faq">Questions</a>
@@ -369,6 +373,26 @@
             </div>
         </section>
 
+        <!-- What: Notes -->
+        <section id="notes">
+            <div class="wrap">
+                <div class="head quiet reveal">
+                    <div class="kicker">Leave a note</div>
+                    <h2>Some memories are meant to be shared.</h2>
+                    <div class="bar"></div>
+                    <p class="lede">Write on a photo for someone you love. It mists over like a window, and they wipe the glass to see it.</p>
+                </div>
+                <div class="note-split">
+                    <div class="phone reveal"><img src="assets/screens/12-note.jpg" width="640" height="1391" loading="lazy" alt="Writing Miss you on a misted-over photo"></div>
+                    <div class="points reveal">
+                        <div class="point"><h3>In your own hand</h3><p>Write with your finger on the misted glass, or type a few words in a handwritten style.</p></div>
+                        <div class="point"><h3>On their Home Screen</h3><p>Your note appears in their Memory Frame widget, there the next time they pick up their phone.</p></div>
+                        <div class="point"><h3>Only the two of you</h3><p>Notes are end-to-end encrypted. Not even Apple can read them. Change your mind and take one back.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- What: Find and keep -->
         <section id="find">
             <div class="wrap">
@@ -424,7 +448,7 @@
                 </div>
                 <div class="points reveal">
                     <div class="point"><h3>No BrownBearAI server</h3><p>Photos, faces and search are analyzed on your iPhone. There is no account to make.</p></div>
-                    <div class="point"><h3>Nothing leaves unless you send it</h3><p>Only photos you choose to back up go anywhere, to your own Dropbox.</p></div>
+                    <div class="point"><h3>Nothing leaves unless you send it</h3><p>Backups go to your own Dropbox. Notes go, encrypted, only to the person you send them to.</p></div>
                     <div class="point"><h3>Deletes you can undo</h3><p>Every delete goes through Photos and waits in Recently Deleted for 30 days. <a href="privacy-policy.html">Read the privacy policy</a></p></div>
                 </div>
             </div>
@@ -457,6 +481,10 @@
                     <details>
                         <summary>Where does the music come from?</summary>
                         <p>Ten soundtracks by Kevin MacLeod (incompetech.com) come with the app, licensed under Creative Commons Attribution 4.0. If you post a movie with one publicly, credit "Music by Kevin MacLeod, CC BY 4.0". You can also use songs you've bought from the iTunes Store and downloaded to your phone. Apple Music streaming songs can't be put in a movie; the app tells you which ones.</p>
+                    </details>
+                    <details>
+                        <summary>Who can read my notes?</summary>
+                        <p>Only you and the person you send a note to. Each note is encrypted on your iPhone before it travels through iCloud, so Apple can see that you share notes and when, but not what they say or show. You can take a note back, and block anyone you no longer want notes from.</p>
                     </details>
                     <details>
                         <summary>Why Dropbox?</summary>
