@@ -202,15 +202,38 @@
             /* Closed, the phone is the right half: centre it. */
             transform: translateX(calc((1 - var(--open)) * var(--w) / -4));
         }
-        .duo-right, .duo-face { position: absolute; top: 0; bottom: 0; width: 50%; background-color: #0a0a0a; background-repeat: no-repeat; border: 7px solid #0a0a0a; }
-        .duo-right { left: 50%; border-left: 0; border-radius: 0 30px 30px 0; background-image: url("assets/screens/duo-inner.jpg"); background-size: 200% 100%; background-position: right center;
-            box-shadow: 0 0 0 3px #584234, 0 0 60px rgba(234, 144, 74, 0.24), 0 40px 70px -30px rgba(0,0,0,0.8); }
+        /* A real device: a titanium rim, a front half with thickness (its
+           free edge shows as it swings), light falling off as it turns,
+           a camera on each screen and buttons on the side. */
+        .duo-device { --t: calc(var(--w) * 0.009); --r: calc(var(--w) * 0.042); --rim: 0 0 0 1px #000, 0 0 0 2px #d8c7b4, 0 0 0 3.5px #9a8572, 0 0 0 5px #6b5a4c, 0 0 0 6px #c2ae99, 0 0 0 7px #2a211b; }
+        .duo-right, .duo-face { position: absolute; top: 0; bottom: 0; width: 50%; background-color: #050505; background-repeat: no-repeat; border: calc(var(--w) * 0.009) solid #050505; }
+        .duo-right { left: 50%; border-left: 0; border-radius: calc(var(--r) * (1 - var(--open))) var(--r) var(--r) calc(var(--r) * (1 - var(--open))); background-image: url("assets/screens/duo-inner.jpg"); background-size: 200% 100%; background-position: right center;
+            box-shadow: var(--rim), 0 0 60px rgba(234, 144, 74, 0.22), 0 40px 70px -30px rgba(0,0,0,0.8);
+            /* One frame around the open phone: none down the hinge. */
+            clip-path: inset(-120px -120px -120px 0); }
+        /* Side button and volume on the right edge. */
+        .duo-right::before { content: ""; position: absolute; right: calc(var(--w) * -0.0115); top: 22%; width: calc(var(--w) * 0.004); height: 11%; border-radius: 0 3px 3px 0;
+            background: linear-gradient(90deg, #5d4f44, #9b8775); box-shadow: 0 calc(var(--w) * 0.12) 0 #7d6b5c; }
         .duo-cover { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; transform-origin: right center; transform-style: preserve-3d;
             transform: rotateY(calc((1 - var(--open)) * 180deg)); }
-        .duo-face { left: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
-            box-shadow: 0 0 0 3px #584234, 0 0 60px rgba(234, 144, 74, 0.24), 0 40px 70px -30px rgba(0,0,0,0.8); }
-        .duo-face.inner { border-right: 0; border-radius: 30px 0 0 30px; background-image: url("assets/screens/duo-inner.jpg"); background-size: 200% 100%; background-position: left center; }
-        .duo-face.outer { transform: rotateY(180deg); border-radius: 30px; background-image: url("assets/screens/duo-outer.jpg"); background-size: cover; background-position: center top; }
+        .duo-face { left: 0; width: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden;
+            box-shadow: var(--rim), 0 0 60px rgba(234, 144, 74, 0.22), 0 40px 70px -30px rgba(0,0,0,0.8); }
+        .duo-face.inner { border-right: 0; border-radius: var(--r) 0 0 var(--r); clip-path: inset(-120px 0 -120px -120px); background-image: url("assets/screens/duo-inner.jpg"); background-size: 200% 100%; background-position: left center; }
+        .duo-face.outer { transform: translateZ(calc(var(--t) * -1)) rotateY(180deg); border-radius: var(--r); background-image: url("assets/screens/duo-outer.jpg"); background-size: cover; background-position: center top; }
+        /* Light falls off as each screen turns away. */
+        .duo-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+        .duo-face.inner::after { background: linear-gradient(90deg, rgba(0,0,0,0.7), rgba(0,0,0,0.25)); opacity: calc((1 - var(--open)) * 1.6); }
+        .duo-face.outer::after { background: linear-gradient(270deg, rgba(0,0,0,0.7), rgba(0,0,0,0.2)); opacity: calc(var(--open) * 1.6); }
+        /* Front cameras: top of the right-hand rail, above the clock. */
+        .duo-right::after, .duo-face.outer::before { content: ""; position: absolute; top: 2.2%; width: calc(var(--w) * 0.014); aspect-ratio: 1; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #2c3440 0 18%, #000 42%); box-shadow: 0 0 0 1px #111; }
+        .duo-right::after { right: 4.6%; }
+        .duo-face.outer::before { right: 9.2%; z-index: 1; }
+        /* The front half's free edge: seen as it stands up mid-fold. */
+        .duo-edge { position: absolute; top: 0; bottom: 0; left: calc(var(--t) / -2); width: var(--t); border-radius: 3px;
+            transform: translateZ(calc(var(--t) / -2)) rotateY(-90deg);
+            background: linear-gradient(180deg, #4a3d33, #a08b78 12%, #6e5d50 50%, #a08b78 88%, #4a3d33);
+            -webkit-backface-visibility: hidden; backface-visibility: hidden; }
         .duo-device::after { content: ""; position: absolute; top: 7px; bottom: 7px; left: calc(50% - 1px); width: 2px; pointer-events: none;
             background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.08) 80%, rgba(255,255,255,0)); opacity: var(--open); }
 
@@ -432,6 +455,7 @@
                         <div class="duo-cover">
                             <div class="duo-face inner"></div>
                             <div class="duo-face outer"></div>
+                            <div class="duo-edge"></div>
                         </div>
                     </div>
                 </div>
